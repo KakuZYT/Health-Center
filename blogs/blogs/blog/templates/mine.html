@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+   <head>
+    <meta charset="UTF-8">
+    <title>个人主页</title>
+</head>
+</head>
+<style>
+    .maindiv {
+        width: 100%;
+        text-align: center;
+        margin-top:128px;
+    }
+
+    form {
+        margin-top: 10px;
+        display: block;
+        width: 1200px;
+        background-color: rgb(133, 133, 132);
+        margin: 0px auto;
+    }
+
+    .showmessage {
+        position: relative;
+        margin: 0px auto;
+        height: 320px;
+        width:1000px;
+        overflow: auto;
+        background: hsl(0, 0%, 93%, 0.5);
+        border-radius: 8px;
+        position: relative;
+    }
+
+    .showmessage:hover {
+        box-shadow: 0px 0px 20px 0px hsl(211, 75%, 80%);
+    }
+    .showmessagenone:hover {
+        box-shadow: 0px 0px 20px 0px hsl(211, 75%, 80%);
+    }
+
+    button {
+        display: inline-block;
+        height: 32px;
+        width: 100px;
+        margin-top: 14px;
+        margin-right: 5px;
+        font-size: 18px;
+        border-radius: 8px;
+        border: 0px;
+        background: hsl(211, 80%, 52%);
+        text-align: center;
+        line-height: 32px;
+    }
+    button:hover{
+        cursor:pointer;
+        border: 0px;
+        box-shadow: 0px 0px 15px 0px hsl(211, 75%, 65%);
+    }
+    .showmessagenone:hover{
+            position: relative;
+            margin: 0px auto;
+            height: 20px;
+            width:1000px;
+            overflow: auto;
+            background: hsl(0, 0%, 93%, 0.5);
+            border-radius: 8px;
+            position: relative;
+    }
+</style>
+
+<body>
+    <div class="head">
+        {%include 'header.html'%}
+    </div>
+    <div class="maindiv">
+        <!-- {{image_mine}} -->
+        <form action="{%url 'user:mine'%}" method="POST">
+            <a href="{%url 'user:uploadicon'%}"><img
+                    style="margin-top: 15px; width:100px; height:100px; border-radius:100%; overflow:hidden;"
+                    src="{{image_mine}}" alt=""></a>
+            <br>
+            <span>欢迎 {{Student_name}}</span>
+            <br>
+            学号 <span>{{username}}</span>
+            班级 <span>{{class_s}}</span>
+            <br>
+            简介 <span>{{introduction}}</span>
+            <br>
+            <br>
+
+            <span>{{bweek}} {{btime}}</span>
+     
+            <br>
+            <button name="logout">退出登陆</button>
+            <button name="edit">编辑信息</button>
+            <br>
+            <h3>最新讯息</h3>
+            {% for t in task %}
+            <div class="showmessage">{{t.task|safe}} 发布老师:{{t.teacher}} </div>
+            {% empty %}
+            <div class="showmessagenone">当前无消息</div>
+            <!--        <span>{{finish}}</span><input type="submit" name="taskfinish" value="任务完成">-->
+            {% endfor %}
+            <br>
+            <br>
+            {% if task.has_previous %}
+            <a href="{% url 'user:mine' %}?page={{task.previous_page_number}}">上一页</a>
+            {% endif %}
+            {% for page_index in pagerange %}
+            <a href="{% url 'user:mine' %}?page={{page_index}}">{{page_index}}</a>
+            {% endfor %}
+            {% if task.has_next %}
+            <a href="{% url 'user:mine' %}?page={{task.next_page_number}}">下一页</a>
+            {% endif %}
+        </form>
+    </div>
+    <div style="margin-top:5px">
+        {%include 'tail.html'%}
+    </div>
+</body>
+
+</html>

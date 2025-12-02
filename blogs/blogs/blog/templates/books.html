@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+
+    <head>
+        <meta charset="UTF-8">
+        <title>预约</title>
+    </head>
+</head>
+<style>
+    .maindiv {
+        width: 100%;
+        text-align: center;
+        margin-top: 128px;
+    }
+
+    form {
+        margin-top: 10px;
+        display: block;
+        width: 1200px;
+        background-color: rgb(133, 133, 132);
+        margin: 0px auto;
+    }
+
+    .showmessage {
+        position: relative;
+        margin: 0px auto;
+        height: 320px;
+        width: 1000px;
+        overflow: auto;
+        background: hsl(0, 0%, 93%, 0.5);
+        border-radius: 8px;
+        position: relative;
+    }
+
+    .showmessage:hover {
+        box-shadow: 0px 0px 20px 0px hsl(211, 75%, 80%);
+    }
+
+    .showmessagenone:hover {
+        box-shadow: 0px 0px 20px 0px hsl(211, 75%, 80%);
+    }
+
+    button {
+        display: inline-block;
+        height: 32px;
+        width: 100px;
+        margin-top: 14px;
+        margin-right: 5px;
+        font-size: 18px;
+        border-radius: 8px;
+        border: 0px;
+        background: hsl(211, 80%, 52%);
+        text-align: center;
+        line-height: 32px;
+    }
+
+    button:hover {
+        cursor: pointer;
+        border: 0px;
+        box-shadow: 0px 0px 15px 0px hsl(211, 75%, 65%);
+    }
+
+    .showmessagenone:hover {
+        position: relative;
+        margin: 0px auto;
+        height: 20px;
+        width: 1000px;
+        overflow: auto;
+        background: hsl(0, 0%, 93%, 0.5);
+        border-radius: 8px;
+        position: relative;
+    }
+</style>
+
+<body>
+    <div class="head">
+        {%include 'header.html'%}
+    </div>
+    <div class="maindiv">
+        <!-- {{image_mine}} -->
+        <form action="{%url 'user:book'%}" method="POST">
+            <label>
+                <select name="weekss" id="slw">
+                    <option value="周一" id="1">周一</option>
+                    <option value="周二" id="2" selected>周二</option>
+                    <option value="周三" id="3">周三</option>
+                    <option value="周四" id="4">周四</option>
+                    <option value="周五" id="5">周五</option>
+                </select>
+            </label>
+            <label>
+            <select name="time" id="slt">
+                <option value="上午" selected>上午</option>
+                <option value="下午">下午</option>
+            </select>
+            </label>
+            <button name="ok" id="p1">提交</button>
+            <button name="cancel">取消</button>
+            <span id="show" style="color: red;">{{msg}}</span>
+        </form>
+    </div>
+    <div style="margin-top:5px">
+        {%include 'tail.html'%}
+    </div>
+    <script>
+        var d = new Date().getDay();
+        for(var a=0;a<5;a++)
+        {
+            removeOption(a);
+        }
+        function removeOption(index) {
+            document.getElementById(index).remove();
+        }
+        if (d==5){
+            document.getElementById("show").innerHTML="周五无法预约！";
+                }
+    </script>
+</body>
+
+</html>

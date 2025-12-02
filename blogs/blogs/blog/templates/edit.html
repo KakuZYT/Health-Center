@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册</title>
+    <style>
+    .maindiv {
+      margin-top:128px;
+        width: 100%;
+        text-align: center;
+    }
+        form{
+          margin-top: 10px;
+          display: block;
+          width: 1200px;
+          background-color: rgb(133, 133, 132);
+          margin: 0px auto;
+      }
+      .maindiv {
+        width: 100%;
+        text-align: center;
+    }
+    .button1{
+        display: inline-block;
+        height: 32px;
+        width: 80px;
+        margin-top: 14px;
+        font-size: 16px;
+        border-radius: 8px;
+        border: 0px;
+        background: hsl(211, 80%, 52%);
+    }
+    .button1:hover{
+        cursor:pointer;
+        border: 0px;
+        box-shadow: 0px 0px 8px 0px hsl(211, 75%, 65%);
+    }
+    input:hover{
+        border: 0px;
+        box-shadow: 0px 0px 8px 0px hsl(211, 75%, 65%);
+    }
+    input:focus{
+       outline: none;
+    }
+    input{
+        height: 22px;
+        border-radius: 5px;
+        position: relative;
+        border: 1px;
+        margin-bottom: 10px;
+        margin-left: 20px;
+    }
+    span{
+        display: inline-block;
+        position: relative;
+        font-size: 20px;
+        margin-left: 3px;
+        margin-bottom: 10px;
+    }
+    .words2{
+        display: inline-block;
+        margin-right: 18px;
+    }
+.button2{
+        display: inline-block;
+        height: 32px;
+        width: 80px;
+        margin-top: 14px;
+        font-size: 18px;
+        border-radius: 8px;
+        border: 0px;
+    }
+    .button2:hover{
+        cursor:pointer;
+        border: 0px;
+        box-shadow: 0px 0px 8px 0px hsl(211, 75%, 65%);
+    }
+  </style>
+</head>
+<body>
+<div class="head">
+        {%include 'header.html'%}
+    </div>
+    <div class="maindiv">
+        <form action="" method="POST">
+            <br>
+            <span class="words2">手机号:<input type="text" name="phone"></span>
+            <br>
+            <span>邮箱:<input type="text" name="email"></span>
+            <br>
+            <span>简介:<textarea name="introduction"></textarea>
+            <br>
+            <button class="button1" name="ok">提交</button>
+            <button class="button2" name="cancel">取消</button>
+        </form>
+    </div>
+<div style="margin-top:5px">
+        {%include 'tail.html'%}
+    </div>
+</body>
+</html>

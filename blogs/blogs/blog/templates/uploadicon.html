@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>上传图片</title>
+</head>
+<style>
+    form {
+        margin-top: 10px;
+        display: block;
+        width: 1200px;
+        background-color: rgb(133, 133, 132);
+        margin: 0px auto;
+        height: 100px;
+        text-align: center;
+        line-height: 100px;
+    }
+</style>
+<body>
+    <div class="head">
+        {%include 'header.html'%}
+    </div>
+    <form style="margin-top:128px" action="" method="POST" enctype="multipart/form-data">
+        <span>文件</span>
+        <input class="upload" type="file" name="icon">
+        <input type="submit" value="上传" name="up">
+        <input type="submit" value="取消" name="cancel">
+        <br>
+    </form>
+</html>

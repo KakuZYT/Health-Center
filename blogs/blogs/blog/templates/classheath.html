@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    {% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心理小课堂</title>
+</head>
+<style>
+    .outside{
+        width: 100%;
+    }
+    .maindiv{
+        width: 1200px;
+        background-color:white;
+        height: 1800px;
+        position:relative;
+        margin: 0px auto;
+        box-shadow: 0px 0px 3px 0px rgb(68, 67, 67);
+        margin-top:132px;
+
+    }
+    .maindiv div{
+        position:absolute;
+        margin-left: 30px;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        width: 800px;
+        height: 200px;
+        background-color: hsl(60, 1%, 31%,0.3);
+    }
+    img{
+        margin-top: 10px;
+        margin-left: 13px;
+        width:180px;
+        height:180px;
+        overflow:hidden;
+        float: left;
+    }
+    .titles{
+        float: left;
+        margin-top: 10px;
+        margin-left: 230px;
+        font-size: 18px;
+        font-weight: bolder;
+        position: absolute;
+
+    }
+    .vinums{
+        position: relative;
+        margin-left: 500px;
+        margin-top: 170px;
+        text-align: right;
+        height: 30px;
+        width: 280px;
+    }
+    .aa{
+        margin-top: 10px;
+        display: block;
+        color: black;
+    }
+    .maindiv div:hover{
+        cursor:pointer;
+        box-shadow: 0px 0px 8px 0px hsl(211, 75%, 65%);
+    }
+
+</style>
+<body>
+<div>
+        {%include 'header.html'%}
+</div>
+    <div class="outside">
+        <div class="maindiv">
+             {% for t in text%}
+            <a class="aa" href="{% url 'app:viewtext' t.id %}">
+                <div>
+                <img src="/static/upload/{{t.img}}" alt="">
+                <p class="titles">{{t.text_headline}}</p>
+                <p class="vinums">阅读量: {{t.viewnum}} {{t.date_added}}</p>
+            </div>
+            </a>
+            <br><br><br><br><br><br><br><br><br>
+           {% endfor %}
+
+        </div>
+        <div style="width:100%;text-align: center;">
+                <br>
+            {% if text.has_previous %}
+            <a href="{% url 'app:classheath' %}?page={{text.previous_page_number}}">上一页</a>
+            {% endif %}
+            {% for page_index in pagerange %}
+            <a href="{% url 'app:classheath' %}?page={{page_index}}">{{page_index}}</a>
+            {% endfor %}
+            {% if text.has_next %}
+            <a href="{% url 'app:classheath' %}?page={{text.next_page_number}}">下一页</a>
+            {% endif %}
+            </div>
+    <div style="margin-top:5px">
+        {%include 'tail.html'%}
+    </div>
+    <br>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .maindiv{
+            margin: 0px auto;
+            width: 1200;
+            position:relative;
+            margin-top: 129px;
+        }
+        .seconddiv{
+            margin: 0px auto;
+            padding-top: 10px;
+            width: 800px;
+            height: 100px;
+            text-align:center;
+            position: relative;
+        }
+        .massage{
+            position: absolute;
+            top: 70px;
+            left: 640px;
+            width: 760px;
+            text-align: right;
+            margin-top: 0px;
+            color: rgb(133, 136, 136);
+        }
+        .text{
+            margin: 0px auto;
+            width: 920px;
+            margin-top: 30px;
+            
+        }
+    </style>
+</head>
+<body>
+<div class="head">
+        {%include 'header.html'%}
+    </div>
+    <div class="maindiv">
+        <div style="margin:0px auto;background-color: hsl(60, 1%, 31%,0.3);width: 1100px;">
+            <div class="seconddiv">
+                <h1>{{t.text_headline}}</h1>
+            </div>
+            <div class="massage">
+                <p>阅读量: {{t.viewnum}}  {{t.date_added}}</p>
+            </div>
+            <br>
+            <p style="margin-top: 0px; text-align: center; height: 1px;">-------------------------------------------------------------------------------------------------</p>
+            <div class="text">
+                {{t.text|safe}}
+            </div>
+            <br>
+
+        </div>
+    </div>
+    <div style="margin-top:5px">
+        {%include 'tail.html'%}
+    </div>
+</body>
+</html>

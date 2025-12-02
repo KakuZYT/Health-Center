@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>header</title>
+</head>
+<style>
+    body{
+        padding: 0px;
+        margin: 0px;
+    }
+    .title{
+        height: 80px;
+        width: 100%;
+        text-align: center;
+        border-radius: 5px;
+        margin-top:0px;
+    }
+    .title .total{
+        height: 60px;
+        display:inline-block;
+        width: 1200px;
+        background-color:hsl(211, 75%, 65%);
+        line-height: 60px;
+    }
+    .title .logo{
+        display: inline-block;
+        line-height: 60px;
+        font-weight: bolder;
+        text-align: left;
+    }
+    .title button{
+        display: inline-block;
+        width: 110px;
+        height: 40px;
+        font-size: 15px;
+        border-radius: 4px;
+        border: 0px;
+        background-color:hsl(211, 75%, 65%);
+        margin-left: 40px;
+    }
+    .title button:hover{
+        cursor:pointer;
+        box-shadow: 0px 0px 4px 0px hsl(212, 40%, 18%);
+    }
+    .bkimg{
+        display: inline-block;
+        height: 140px;
+        width: 1200px;
+        background:url("/static/upload/istockphoto-1251678082-612x612.jpeg")  ;
+        margin-bottom: 0px;
+    }
+    .names {
+        display: inline-block;
+        text-align: center;
+        color: whitesmoke;
+        font-weight: bolder;
+        line-height: 30px;
+        font-size: 20px;
+        width: 100%;
+        height: 30px;
+        background-color: rgb(80, 79, 79);
+        margin-bottom: 4px;
+    }
+    
+</style>
+<body>
+    <header class="names">漯河职业技术学院健康中心</header>
+   <header class ="title">
+       <div class="bkimg"></div>
+       <div class="total">
+            <a href="{%url 'user:login'%}"><button>首页</button></a>
+            <a href="{%url 'app:classheath'%}"><button>健康小课堂</button></a>
+            <a href="{%url 'app:classmental'%}"><button>心理小课堂</button></a>
+            <a href="{%url 'user:book'%}"><button>心理咨询预约</button></a>
+            <a href="{%url 'user:about'%}"><button>联系我们</button></a>
+       </div>
+   </header>
+</body>
+</html>
